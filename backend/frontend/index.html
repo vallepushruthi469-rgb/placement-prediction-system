@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Placement Prediction System</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            text-align: center;
+        }
+
+        .container {
+            width: 420px;
+            background: white;
+            padding: 25px;
+            margin: 50px auto;
+            border-radius: 12px;
+            box-shadow: 0px 0px 12px gray;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-left: 15px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid gray;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 25px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        #suggestions {
+            margin-top: 15px;
+            text-align: left;
+            color: #444;
+            padding-left: 20px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Placement Prediction System</h1>
+
+    <label>CGPA</label>
+    <input type="number"
+           id="cgpa"
+           step="0.1"
+           placeholder="Enter CGPA (0-10)">
+
+    <label>Aptitude Score</label>
+    <input type="number"
+           id="aptitude"
+           placeholder="Enter Aptitude Score">
+
+    <label>Communication Rating</label>
+    <input type="number"
+           id="communication"
+           placeholder="Enter Communication Rating (1-10)">
+
+    <label>Number of Internships</label>
+    <input type="number"
+           id="internships"
+           placeholder="Enter Number of Internships">
+
+    <button onclick="predictPlacement()">
+        Predict
+    </button>
+
+    <div id="result"></div>
+
+    <div id="suggestions"></div>
+
+</div>
+
+<script>
+
+function predictPlacement() {
+
+    let cgpa =
+        parseFloat(document.getElementById("cgpa").value);
+
+    let aptitude =
+        parseInt(document.getElementById("aptitude").value);
+
+    let communication =
+        parseInt(document.getElementById("communication").value);
+
+    let internships =
+        parseInt(document.getElementById("internships").value);
+
+    // Validation
+    if(isNaN(cgpa) || isNaN(aptitude)
+       || isNaN(communication)
+       || isNaN(internships)) {
+
+        alert("Please fill all fields!");
+        return;
+    }
+
+    let score = 0;
+
+    // Conditions
+    if(cgpa >= 7.0) {
+        score++;
+    }
+
+    if(aptitude >= 70) {
+        score++;
+    }
+
+    if(communication >= 7) {
+        score++;
+    }
+
+    if(internships >= 1) {
+        score++;
+    }
+
+    let resultText = "";
+    let suggestions = "";
+
+    // Prediction
+    if(score >= 3) {
+
+        resultText =
+            "✅ Placement Prediction: PLACED";
+
+        document.getElementById("result").style.color =
+            "green";
+    }
+    else {
+
+        resultText =
+            "❌ Placement Prediction: NOT PLACED";
+
+        document.getElementById("result").style.color =
+            "red";
+    }
+
+    // Suggestions
+    if(cgpa < 7.0) {
+        suggestions +=
+            "<p>• Improve CGPA</p>";
+    }
+
+    if(aptitude < 70) {
+        suggestions +=
+            "<p>• Practice Aptitude Questions</p>";
+    }
+
+    if(communication < 7) {
+        suggestions +=
+            "<p>• Improve Communication Skills</p>";
+    }
+
+    if(internships < 1) {
+        suggestions +=
+            "<p>• Try to do Internships</p>";
+    }
+
+    if(suggestions === "") {
+        suggestions =
+            "<p>Excellent Profile for Placement!</p>";
+    }
+
+    // Display Output
+    document.getElementById("result").innerHTML =
+        resultText;
+
+    document.getElementById("suggestions").innerHTML =
+        suggestions;
+}
+
+</script>
+
+</body>
+
+</html>
